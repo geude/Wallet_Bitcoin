@@ -1,0 +1,147 @@
+Bitcoin Wallet Generator
+
+Um gerador de carteiras Bitcoin HD (Hierarchical Deterministic) usando Node.js.
+
+🚀 Funcionalidades
+Gera mnemônicos BIP39 (12 ou 24 palavras)
+
+Cria carteiras HD (BIP32/BIP44)
+
+Gera endereços P2SH (Pay to Script Hash) compatíveis com SegWit
+
+Suporte para rede principal do Bitcoin (mainnet)
+
+Derivação de caminhos personalizados
+
+📋 Pré-requisitos
+Node.js (versão 14 ou superior)
+
+NPM (Node Package Manager)
+
+🔧 Instalação
+Clone o repositório ou copie os arquivos
+
+Instale as dependências:
+
+bash
+npm install bip32 bip39 bitcoinjs-lib
+🛠️ Uso
+Execute o script:
+
+bash
+node createwallet.js
+Exemplo de saída:
+text
+Carteira Criada
+Endereço: 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy
+Chave Privada: L4g4G9tRjU9N...
+Seed: word1 word2 word3 ... word12
+⚙️ Configuração
+Rede
+Mainnet: bitcoin.networks.bitcoin (padrão)
+
+Testnet: bitcoin.networks.testnet
+
+Caminho de Derivação (Derivation Path)
+Mainnet: "m/49'/0'/0'/0'" (padrão BIP49 para SegWit)
+
+Testnet: "m/49'/1'/0'/0'"
+
+Personalizado: Modifique a variável path no código
+
+🔒 Segurança
+⚠️ AVISO IMPORTANTE ⚠️
+
+NUNCA compartilhe:
+
+Seed (palavras mnemônicas)
+
+Chave privada (WIF)
+
+Informações da conta
+
+Sempre mantenha backups seguros da seed em locais físicos (papel, metal)
+
+Este código é para fins educacionais. Use em produção com cautela e auditoria de segurança.
+
+NUNCA commit seeds ou chaves privadas no Git
+
+📁 Estrutura do Código
+javascript
+// 1. Importação de dependências
+// 2. Configuração da rede
+// 3. Definição do caminho de derivação
+// 4. Geração do mnemonic
+// 5. Criação da seed
+// 6. Derivação da carteira HD
+// 7. Geração do endereço Bitcoin
+// 8. Saída dos resultados
+🔧 Personalização
+Para modificar o tipo de endereço:
+
+javascript
+// Para P2WPKH (Native SegWit - Bech32)
+let btcAddress = bitcoin.payments.p2wpkh({
+    pubkey: node.publicKey,
+    network: network,
+}).address
+
+// Para P2PKH (Legacy)
+let btcAddress = bitcoin.payments.p2pkh({
+    pubkey: node.publicKey,
+    network: network,
+}).address
+📚 Dependências
+bip32: Derivação de chaves hierárquicas
+
+bip39: Mnemônicos para seeds
+
+bitcoinjs-lib: Biblioteca Bitcoin para JavaScript
+
+🐛 Solução de Problemas
+Erro: "Cannot find module"
+bash
+npm install
+Erro de versão do Node.js
+Verifique sua versão:
+
+bash
+node --version
+Instale uma versão mais recente se necessário.
+
+Endereço inválido
+Verifique:
+
+A rede configurada
+
+O caminho de derivação
+
+O tipo de endereço gerado
+
+🤝 Contribuições
+Contribuições são bem-vindas! Por favor:
+
+Faça um fork do projeto
+
+Crie uma branch para sua feature
+
+Commit suas mudanças
+
+Push para a branch
+
+Abra um Pull Request
+
+📄 Licença
+Este projeto está sob a licença MIT. Veja o arquivo LICENSE para detalhes.
+
+⚠️ Isenção de Responsabilidade
+Este software é fornecido "como está", sem garantia de qualquer tipo. O autor não se responsabiliza por perdas financeiras ou outros danos resultantes do uso deste código.
+
+🔗 Recursos Úteis
+BitcoinJS Library
+
+BIP39 Mnemonic Generator
+
+Bitcoin Improvement Proposals
+
+Nota: Sempre teste com pequenas quantidades antes de usar carteiras geradas para quantidades significativas de Bitcoin.
